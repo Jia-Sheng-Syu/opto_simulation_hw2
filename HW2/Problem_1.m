@@ -1,0 +1,28 @@
+N=100;
+L=100;
+x=linspace(0,L,N);
+T=300;
+mun=100*ones(1,N);
+Ec_1=linspace(1,0,N);
+boundary_1=[0.9,0];
+Efn_1=solveEfn(x,N,Ec_1,mun,boundary_1,L,T);
+figure(1);
+plot(x,Ec_1,'b-','LineWidth',2); hold on;
+plot(x,Efn_1,'r-','LineWidth',2);
+xlabel('Position(nm)');
+ylabel('Energy(eV)');
+title('Problem 1.1');
+legend('E_{c}','E_{fn}');
+grid on;
+
+Ec_2=linspace(-2,0,N);
+boundary_2=[-2.4,-0.05];
+Efn_2=solveEfn(x,N,Ec_2,mun,boundary_2,L,T);
+figure(2);
+plot(x,Ec_2,'b-','LineWidth',2); hold on;
+plot(x,Efn_2,'r-','LineWidth',2);
+xlabel('Position(nm)');
+ylabel('Energy(eV)');
+title('Problem 1.2');
+legend('E_{c}','E_{fn}');
+grid on;
